@@ -7,8 +7,15 @@ public class Main {
 
     public static void main(String[] args) {
         Customer customer = getCustomer(getData());
-        String output = BLUE + "Customer: " + RESET + customer.getName() +
-                ", phone " + BLUE + customer.getPhone()+ RESET;
+        String output = "%sCustomer: %s%s, phone %s%s%s"
+                .formatted(
+                        BLUE,
+                        RESET,
+                        customer.getName(),
+                        BLUE,
+                        customer.getPhone(),
+                        RESET
+                );
         getOutput(output);
     }
 
